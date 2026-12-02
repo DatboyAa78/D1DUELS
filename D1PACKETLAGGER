@@ -1182,47 +1182,20 @@ task.defer(function()
     print("[M10RU] ready · red/obsidian · key=" .. toggleKeyName .. " · scale=" .. tostring(cfg.scale))
 end)
 
-local Players = game:GetService("Players")
-
-repeat task.wait() until game:IsLoaded()
-local lp = Players.LocalPlayer
-while not lp do task.wait() lp = Players.LocalPlayer end
-
 local q = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
 
-local KEY = "D1PACKET_5577290"
-local URL = "https://api.luarmor.us/files/v4/loaders/GE2prLOr.lua"
+local payload = [[
+    repeat task.wait() until game:IsLoaded()
+    script_key = "D1PACKET_5577290"
+    loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/GE2prLOr.lua"))()
+]]
 
-local payload = ([[
-    if not game:IsLoaded() then game.Loaded:Wait() end
-    task.wait(1)
-    pcall(function()
-        script_key = "%s"
-        loadstring(game:HttpGet("%s"))()
-    end)
-]]):format(KEY, URL)
-
--- run now (only once per session)
-if not getgenv().__LOADED then
-    getgenv().__LOADED = true
-    task.spawn(function()
-        local ok, err = pcall(function()
-            script_key = KEY
-            loadstring(game:HttpGet(URL))()
-        end)
-        if not ok then warn("Load failed:", err) end
+if q then
+    q(payload)
+    game:GetService("Players").LocalPlayer.OnTeleport:Connect(function()
+        q(payload)
     end)
 end
 
--- requeue on teleport (only connect once)
-if q and not getgenv().__QUEUED then
-    getgenv().__QUEUED = true
-    pcall(q, payload)
-    pcall(function()
-        lp.OnTeleport:Connect(function(state)
-            if state == Enum.TeleportState.Started or state == Enum.TeleportState.InProgress then
-                pcall(q, payload)
-            end
-        end)
-    end)
-end
+script_key = "D1PACKET_5577290"
+loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/GE2prLOr.lua"))()
