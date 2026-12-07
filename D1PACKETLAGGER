@@ -1188,6 +1188,11 @@ repeat task.wait() until game:IsLoaded()
 local lp = Players.LocalPlayer
 while not lp do task.wait() lp = Players.LocalPlayer end
 
+local Players = game:GetService("Players")
+
+local lp = Players.LocalPlayer
+while not lp do task.wait() lp = Players.LocalPlayer end
+
 local q = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
 
 local KEY = "D1PACKET_58294619294825282828"
@@ -1202,27 +1207,28 @@ local payload = ([[
     end)
 ]]):format(KEY, URL)
 
--- run now (only once per session)
-if not getgenv().__LOADED then
-    getgenv().__LOADED = true
-    task.spawn(function()
-        local ok, err = pcall(function()
-            script_key = KEY
-            loadstring(game:HttpGet(URL))()
-        end)
-        if not ok then warn("Load failed:", err) end
+-- load in the CURRENT experience right now
+task.spawn(function()
+    if not game:IsLoaded() then game.Loaded:Wait() end
+    local ok, err = pcall(function()
+        script_key = KEY
+        loadstring(game:HttpGet(URL))()
     end)
-end
+    if not ok then warn("Load failed:", err) end
+end)
 
--- requeue on teleport (only connect once)
-if q and not getgenv().__QUEUED then
-    getgenv().__QUEUED = true
+-- queue for the NEXT experience (and every one after)
+if q then
     pcall(q, payload)
-    pcall(function()
-        lp.OnTeleport:Connect(function(state)
-            if state == Enum.TeleportState.Started or state == Enum.TeleportState.InProgress then
-                pcall(q, payload)
-            end
+
+    if not getgenv().__TP_CONNECTED then
+        getgenv().__TP_CONNECTED = true
+        pcall(function()
+            lp.OnTeleport:Connect(function(state)
+                if state == Enum.TeleportState.Started or state == Enum.TeleportState.InProgress then
+                    pcall(q, payload)
+                end
+            end)
         end)
-    end)
+    end
 end
