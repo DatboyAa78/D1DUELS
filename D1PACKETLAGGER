@@ -1184,39 +1184,25 @@ end)
 
 local Players = game:GetService("Players")
 
-repeat task.wait() until game:IsLoaded()
-local lp = Players.LocalPlayer
-while not lp do task.wait() lp = Players.LocalPlayer end
-
-local Players = game:GetService("Players")
-
-local lp = Players.LocalPlayer
-while not lp do task.wait() lp = Players.LocalPlayer end
-
-local Players = game:GetService("Players")
-
 local lp = Players.LocalPlayer
 while not lp do task.wait() lp = Players.LocalPlayer end
 
 local q = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fluxus.queue_on_teleport)
 
-local KEY = "D1packet_7891363"
-local URL = "https://api.luarmor.us/files/v4/loaders/VUqwI4DB.lua"
+local URL = "https://raw.githubusercontent.com/DatboyAa78/D1DUELS/refs/heads/main/PACKETLAGGER"
 
 local payload = ([[
     if not game:IsLoaded() then game.Loaded:Wait() end
     task.wait(1)
     pcall(function()
-        script_key = "%s"
         loadstring(game:HttpGet("%s"))()
     end)
-]]):format(KEY, URL)
+]]):format(URL)
 
 -- load in the CURRENT experience right now
 task.spawn(function()
     if not game:IsLoaded() then game.Loaded:Wait() end
     local ok, err = pcall(function()
-        script_key = KEY
         loadstring(game:HttpGet(URL))()
     end)
     if not ok then warn("Load failed:", err) end
