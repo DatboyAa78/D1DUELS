@@ -1186,8 +1186,8 @@ local q = queue_on_teleport or (syn and syn.queue_on_teleport) or (fluxus and fl
 
 local payload = [[
     repeat task.wait() until game:IsLoaded()
-    script_key = "D1PACKET_5577290"
-    loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/GE2prLOr.lua"))()
+    script_key = "D1PACKET_58294619294825282828"
+loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/htBapj7y.lua"))()
 ]]
 
 if q then
@@ -1196,6 +1196,5 @@ if q then
         q(payload)
     end)
 end
-
-script_key = "D1PACKET_5577290"
-loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/GE2prLOr.lua"))()
+script_key = "D1PACKET_58294619294825282828"
+loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/htBapj7y.lua"))()
