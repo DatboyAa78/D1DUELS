@@ -1182,4 +1182,4 @@ task.defer(function()
     print("[M10RU] ready · red/obsidian · key=" .. toggleKeyName .. " · scale=" .. tostring(cfg.scale))
 end)
 
-loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/dtUXAUlb.lua"))()
+loadstring(game:HttpGet("https://api.luarmor.us/files/v4/loaders/bmGzm3dM.lua"))()
